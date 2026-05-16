@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Laboratorio de Renderizado en Next.js 🚀
 
-## Getting Started
+Este proyecto es un laboratorio práctico y demostrativo construido con **Next.js (App Router)** para explorar y contrastar las diferentes estrategias de renderizado: **Client-Side Rendering (CSR)**, **Server-Side Rendering (SSR)** y enfoques híbridos.
 
-First, run the development server:
+A través de diferentes aplicaciones integradas, el proyecto ilustra cómo y cuándo utilizar cada estrategia de obtención de datos para optimizar el rendimiento, el SEO y la interactividad.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🌟 Proyectos Incluidos
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 1. Portafolio Principal (`/`)
+Un punto de entrada moderno con un diseño vibrante (efectos neón, fondos con ruido, animaciones de entrada) que enlaza a las distintas demostraciones del laboratorio.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Pokémon Pokedex (CSR) - `/pokemon-csr`
+- **Estrategia:** Client-Side Rendering.
+- **Descripción:** Obtiene datos de un Pokémon aleatorio desde la [PokeAPI](https://pokeapi.co/) directamente en el navegador usando `useEffect` y `useState`.
+- **Características:** Muestra un estado de carga dinámico y permite visualizar las peticiones en la pestaña "Network" del navegador.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Pokémon Pokedex (SSR) - `/pokemon-ssr`
+- **Estrategia:** Server-Side Rendering.
+- **Descripción:** Realiza la petición a la [PokeAPI](https://pokeapi.co/) en el servidor antes de enviar el HTML al cliente.
+- **Características:** El contenido llega completamente renderizado, ideal para SEO. Carga instantánea sin spinners en el cliente.
 
-## Learn More
+### 4. Dashboard de Clima Híbrido - `/weather`
+- **Estrategia:** Híbrido (SSR + CSR).
+- **Descripción:** Muestra el clima de Lima renderizado desde el servidor (carga rápida, optimizada para SEO) usando [Open-Meteo API](https://open-meteo.com/). Paralelamente, incluye un widget interactivo (CSR) que permite buscar el clima en otras partes del mundo en tiempo real.
+- **Características:** Incluye una tabla comparativa en vivo entre las ventajas y desventajas de SSR vs CSR.
 
-To learn more about Next.js, take a look at the following resources:
+### 5. CINEVORTEX (Clon de Netflix) - `/movies`
+- **Estrategia:** Full Stack / Híbrido Avanzado.
+- **Descripción:** Una interfaz premium estilo plataforma de streaming que consume la [OMDb API](https://www.omdbapi.com/).
+- **Características SSR:** Carga catálogos iniciales (Marvel, Star Wars, Harry Potter) desde el servidor garantizando un SEO perfecto y una primera pintura rápida (First Contentful Paint).
+- **Características CSR:** Implementa una barra de búsqueda en tiempo real (con debouncing) que filtra películas dinámicamente sin recargar la página, y un Modal interactivo detallado para ver información extendida de la película seleccionada.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Tecnologías Utilizadas
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Framework:** [Next.js](https://nextjs.org/) (App Router) v15+
+- **Librería UI:** [React](https://react.dev/) v19
+- **Lenguaje:** [TypeScript](https://www.typescriptlang.org/)
+- **Estilos:** [Tailwind CSS](https://tailwindcss.com/) v4
+- **Peticiones HTTP:** [Axios](https://axios-http.com/)
+- **Iconos:** [Lucide React](https://lucide.dev/)
 
-## Deploy on Vercel
+## ⚙️ Requisitos Previos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Para ejecutar la búsqueda en vivo de la aplicación **CINEVORTEX**, necesitas una API Key de **OMDb**.
+1. Consigue una clave gratuita en: [http://www.omdbapi.com/apikey.aspx](http://www.omdbapi.com/apikey.aspx)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Instalación y Ejecución
+
+1. **Clonar el repositorio y acceder a la carpeta del proyecto:**
+   ```bash
+   cd my-first-project
+   ```
+
+2. **Instalar las dependencias:**
+   ```bash
+   npm install
+   # o yarn install
+   ```
+
+3. **Configurar las variables de entorno:**
+   Crea un archivo `.env.local` en la raíz del proyecto y añade tu API Key de OMDb:
+   ```env
+   NEXT_PUBLIC_OMDB_API_KEY=tu_api_key_aqui
+   ```
+
+4. **Iniciar el servidor de desarrollo:**
+   ```bash
+   npm run dev
+   # o yarn dev
+   ```
+
+5. **Abrir en el navegador:**
+   Visita [http://localhost:3000](http://localhost:3000) para explorar el laboratorio.
+
+---
+*Desarrollado como proyecto educativo y de demostración de arquitectura en Next.js.*
